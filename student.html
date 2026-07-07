@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Form</title>
+
+   
+        <style>
+    body {
+        background-color: black;
+        color: white;
+    }
+
+    h1, h2, h3 {
+        color: white;
+    }
+
+    p {
+        color: cyan;
+    }
+</style>
+   
+</head>
+
+<body>
+    .
+    <center>
+        <h1>Student Form</h1>
+
+
+        <img src="images (3).jpg" alt="Student" width="500">
+        <h3>Student Form Management System</h3>
+        <em><p style="color: aqua;">The Student Form Management System is a simple web-based application developed using HTML, CSS, and
+            JavaScript. It allows users to enter student details such as Name, Age, Gender, Course, and Email ID through
+            an interactive form. When the user clicks the Save button, the entered information is displayed in a table
+            below the form. The application also provides a Delete button to remove student records instantly. HTML is
+            used to create the structure of the webpage, CSS is used to design an attractive and responsive interface,
+            and JavaScript is used to handle form validation, data insertion, deletion, and dynamic updates without
+            refreshing the page. This project helps beginners understand the fundamentals of front-end web development,
+            DOM manipulation, event handling, and user interaction, making it an excellent practice project for learning
+            modern web technologies.</p></em>
+    </center>
+    <h3>Objective</h3>
+    <center>
+        <em><p style="color: aqua;">The objectives of this project are:
+
+            To learn HTML form creation.
+            To design an attractive webpage using CSS.
+            To perform form validation.
+            To manipulate the Document Object Model (DOM) using JavaScript.
+            To add and delete student records dynamically.
+            To improve understanding of event handling in JavaScript. </p></em>
+    </center>
+    <h3>Software Requirements</h3>
+    <center>
+        <em><p style="color:aqua;">#Visual Studio Code
+            #Google Chrome / Microsoft Edge
+            #HTML5
+            #CSS3
+            #JavaScript</p>
+        </em>
+    </center>
+    <center>
+        <em><p style="color: aqua;">Step 1: Open the Webpage
+
+            When the webpage loads, the user sees a Student Form with fields for Name, Age, Gender, Course, and Email
+            ID.
+
+            Step 2: Enter Student Details
+
+            The user enters:
+
+            Student Name
+            Age
+            Gender
+            Course
+            Email ID
+
+            The required attribute ensures that mandatory fields are completed before submission.
+
+            Step 3: Click the Save Button
+
+            When the Save button is clicked:
+
+            JavaScript prevents the page from refreshing using:
+            event.preventDefault();
+            All input values are collected using document.getElementById().
+            The selected gender is obtained using:
+            document.querySelector('input[name="Gender"]:checked').value;
+            Step 4: Create a New Table Row
+
+            JavaScript creates a new <tr> element.
+
+                Each student's information is inserted into the row using template literals.
+
+                Example:
+
+                row.innerHTML = `
+                <td>${name}</td>
+                <td>${age}</td>
+                <td>${course}</td>
+                <td>${gender}</td>
+                <td>${email}</td>
+                `;
+                Step 5: Display Student Information
+
+                The newly created row is added to the table using:
+
+                table.appendChild(row);
+
+                The table updates immediately without refreshing the webpage.
+
+                Step 6: Clear the Form
+
+                After saving the record, all input fields are cleared.
+
+                This allows the user to enter another student's information without manually deleting previous values.
+
+                Step 7: Delete Student Record
+
+                Each row contains a Delete button.
+
+                When clicked, JavaScript removes the corresponding table row.
+
+                button.parentElement.parentElement.remove();
+
+                The selected student's information is removed instantly.
+
+                Features
+                Attractive user interface
+                Responsive design
+                Student data entry
+                Form validation
+                Dynamic table creation
+                Delete functionality
+                No page refresh required
+                Easy to use
+                Technologies Used
+                HTML
+
+                HTML is used to create the structure of the webpage, including the form, table, buttons, headings, and
+                input fields.
+
+                CSS
+
+                CSS is used to improve the appearance of the webpage by adding colors, gradients, borders, spacing,
+                shadows, hover effects, and responsive layouts.
+
+                JavaScript
+
+                JavaScript provides the functionality of the application by collecting form data, validating inputs,
+                dynamically adding records to the table, clearing the form, and deleting records.
+
+                Advantages
+                Easy to understand
+                Beginner-friendly project
+                Simple user interface
+                Fast execution
+                No database required
+                No page reload needed
+                Demonstrates DOM manipulation effectively
+                Applications
+                School student registration
+                College admission forms
+                Online training registration
+                Workshop registration
+                Internship registration
+                Employee information entry
+                </p>
+                
+        </em>
+    </center>
+                <center>
+                <a href="studentform.html">CLICK TO REGISTER</a>
+                </center>
+
+</body>
+
+</html>

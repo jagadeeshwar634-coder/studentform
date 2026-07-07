@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+        <title>Student Form</title>
+        <style>   
+           *{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    min-height:100vh;
+    background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    color:white;
+}
+
+.welcome{
+    font-size:40px;
+    color:#fff;
+    margin-bottom:15px;
+}
+
+.title{
+    font-size:32px;
+    color:#fff;
+    margin-bottom:20px;
+}
+
+.container{
+    width:750px;
+    background:rgba(255,255,255,0.12);
+    backdrop-filter:blur(12px);
+    border-radius:20px;
+    padding:30px;
+    box-shadow:0 0 25px rgba(0,0,0,.5);
+    text-align:center;
+     max-width:95%;
+}
+
+form{
+    display:inline-block;
+    background:white;
+    color:black;
+    padding:20px;
+    border-radius:12px;
+    box-shadow:0 0 15px rgba(0,0,0,.3);
+}
+
+table{
+    border-collapse:collapse;
+}
+
+form td{
+    border:1px solid #ddd;
+    padding:10px;
+}
+
+input:not([type="radio"]),
+select{
+    width:220px;
+    padding:8px;
+    border:1px solid #999;
+    border-radius:5px;
+    font-size:15px;
+}
+
+input:not([type="radio"]):focus,
+select:focus{
+    outline:none;
+    border:2px solid #00bcd4;
+}
+
+label{
+    color:black;
+    font-weight:bold;
+}
+
+input[type="radio"]{
+    width:auto;
+}
+
+.save{
+    width:100%;
+    background:linear-gradient(to right,#00c853,#64dd17);
+    color:white;
+    border:none;
+    padding:10px;
+    font-size:18px;
+    border-radius:6px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.save:hover{
+    background:linear-gradient(to right,#00e676,#76ff03);
+    transform:scale(1.03);
+}
+
+#studentform{
+    margin-top:35px;
+    width:100%;
+    background:white;
+    color:black;
+    border-collapse:collapse;
+    border-radius:10px;
+    overflow:hidden;
+}
+
+#studentform th{
+    background:#0077ff;
+    color:white;
+    padding:12px;
+}
+
+#studentform td{
+    border:1px solid #ccc;
+    padding:10px;
+    text-align:center;
+}
+
+#studentform tr:nth-child(even){
+    background:#f2f2f2;
+}
+
+#studentform tr:hover{
+    background:#d9f3ff;
+}
+
+.delete{
+    background:red;
+    color:white;
+    border:none;
+    padding:8px 15px;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+.delete:hover{
+    background:darkred;
+}
+        </style>
+</head>
+
+<body>
+    
+    
+    
+   
+    <div class="container">
+        <h1 class="welcome">Welcome to My Page 🔥🔥🔥</h1>
+        
+
+<h1 class="title">STUDENT FORM</h1>
+    <form  id ="studentForm"  onsubmit="savedata(event)">
+        <table>
+            <tr>
+                <td><b>Name</b></td>
+                <td><input type="text" id="Name" required> </td>
+            </tr>
+            <tr>
+                <td><b>Age</b></td>
+                <td><input type="number" id="Age" required></td>
+            </tr>
+            
+            <tr>
+                <td><b>Gender</b></td>
+                <td>
+                    <input type="radio" id="male" name="Gender" value="Male" checked>
+                    <label for="male">Male</label>
+                    <input type="radio" id="female" name="Gender" value="Female">
+                    <label for="female">Female</label>
+                </td>
+            </tr>
+        
+            <tr>
+                <td><b>Course</b></td>
+                <td>
+                    <select id="course" required>
+                        <option>Java</option>
+                        <option>C++</option>
+                        <option>Python</option>
+                        <option>JavaScript</option>
+                        <option>HTML</option>
+                        <option>SQL</option>
+                    </select>
+                </td>
+
+            </tr>
+            <tr>
+                <td><b>Email Id</b></td>
+                <td><input type="email" id="email" required></td>
+            </tr>
+            <tr>
+                <td colspan="2">
+                    <button type="submit" class="save">Save</button>
+                </td>
+            </tr>
+        </table>
+    </form>
+    <table id="studentform">
+        <thead>
+            <tr>
+                <th>NAME </th>
+                <th>AGE </th>
+                <th>COURSE </th>
+                <th>GENDER </th>
+                <th>EMAIL ID</th>
+                <th>ACTION </th>
+
+            </tr>
+        </thead>
+
+        <tbody id="tbody">
+
+        </tbody>
+
+    </table>
+    </div>
+    <script>
+        function savedata(event) {
+            event.preventDefault();
+
+            var name = document.getElementById("Name").value;
+            var age = document.getElementById("Age").value;
+            var course = document.getElementById("course").value;
+            var gender = document.querySelector('input[name="Gender"]:checked').value;
+            var email = document.getElementById("email").value;
+
+            var table = document.getElementById("tbody");
+
+            var row = document.createElement("tr");
+
+            row.innerHTML = `
+        <td>${name}</td>
+        <td>${age}</td>
+        <td>${course}</td>
+        <td>${gender}</td>
+        <td>${email}</td>
+        <td>
+           <button type="button" class="delete" onclick="deleteRow(this)">Delete</button>
+        </td>
+    `;
+
+            table.appendChild(row);
+              document.getElementById("Name").value = "";
+              document.getElementById("Age").value = "";
+              document.getElementById("course").selectedIndex = 0;
+              document.getElementById("email").value = "";
+              document.getElementById("male").checked = true;
+             
+}
+        
+
+        function deleteRow(button) {
+            button.parentElement.parentElement.remove();
+            
+        }
+
+
+    </script>
+
+</body>
+
+
+</html>
